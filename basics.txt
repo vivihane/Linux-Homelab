@@ -377,5 +377,90 @@ Partition 1 : 1 Go -> FAT32
 Partition 2 : 100 Go -> ext4
 Partition 3 : 899 Go -> ext4
 
+/dev est un répertoire, généralement monté sur un filesystem virtuel (devtmpfs), 
+qui contient les fichiers spéciaux appelés device files (fichiers de périphérique) 
+qui représentent certains périphériques ou interfaces du kernel.
 
+Quand on fait ls -l /dev/nvme0n1, et qu'on obtient brw-rw---- ... /dev/nvme0n1.
+/dev/nvme0n1 n'est pas le SSD mais une interface permettant aux programmes de communiquer
+avec le périphérique via le kernel. 
 
+CEPENDANT TOUT CE QUI APPARAIT SUR L'ARBORESCENCE LINUX N'EST PAS FORCEMENT STOCKE SUR LE SSD.
+
+/proc est généralement un filesystem virtuel appelé procfs qui expose des informations 
+et interfaces contenant notamment les processus et le kernel.
+
+Quand on fait cat /proc/cpuinfo on ne lit pas réellement un fichier cpuinfo stocké quelque
+part sur le SSD. Le kernel forunit des informations via procfs. 
+Le contenu est fourni dynamiquement par le kernel lorsqu'on y accède, 
+plutôt que lu depuis un fichier persistant sur le disque.
+
+Pareillement pour /sys qui est un filesystem différent appélé sysfs. Il expose notamment 
+des informations et interfaces liées aux devices, drivers et sous-systéme kernel.
+
+## WHY LINUX FILESYSTEM ??
+
+Pour Linux "tout est un fichier". On peut donc interagir avec énormement de ressources à
+travers une interface ressemblant à des fichiers. Donc les même opérations peuvent servir 
+dans énormement de situations:
+open()
+read()
+write()
+close()
+
+## HOW DEVICES FILES TALK WITH KERNEL ??
+
+Ce ne sont pas les files qui communique avec le kernel per se, c'est le kernel qui reconnaît 
+qu'un fichier ouvert dans /dev est un fichier spécial et redirige les opérations vers 
+le driver approprié.
+
+Quand on fait un ls -l sur un fichier spécial, on voit s'afficher deux numéros.
+Ce sont les numéros qui permettent d'identifier le périphérique réprésenté par
+le device file auprès du kernel.
+Le premier est le major number, le deuxième est le minor number.
+Le major identifie le driver/type de périphérique auprès du kernel.
+Le minor permet au driver de distinger le périphérique ou l'instance concernée.
+Le signification exacte des numéros dépend du sous-système/driver.
+
+Donc si un programme veut accéder à nvme0n1 par exemple.
+L'application est en user space, elle ne peut pas aller directement manipuler ton SSD.
+Le programme effectue un appel système vers le kernel. En résolvant ce chemin, 
+le kernel constate qu'il s'agit d'un block device et récupère les informations 
+associées au périphérique, notamment ses numéros major/minor.
+
+Le kernel va donc regarder où se trouve le file nvme0n1 et va constater que ce n'est pas
+un fichier normal ( - ) mais un block device ( b ). Il va regarder ses identifiants (major - minor).
+
+Le kernel possède déjà des structures internes permettant d'associer les périphériques 
+aux sous-systèmes et drivers qui les gèrent. Il peut donc transmettre l'opération au 
+code approprié du kernel/driver.
+
+Le driver traduit ensuite la demande en opérations compréhensibles par le matériel. 
+Les résultats peuvent ensuite remonter dans le sens inverse jusqu'au programme.
+
+DONC ## A QUOI SERVENT LES FICHIERS SPECIAUX ??
+
+Au lieu que chaque programme ait une api différente pour accéder aux devices d'un ordinataur.
+Linux expose les périphériques sout forme de fichiers spéciaux. Ainsi, les programmes 
+peuvent utiliser des mécanismes simple et familiers comme :
+open()
+read()
+write()
+ioctl()
+...
+
+## HOW THOSE FILESYSTEMS WORKS TOGETHER ??
+
+Le kernel possède partie appelée le "VFS - Virtual File System".
+Elle fournit aux programmes une interface commune
+pour manipuler différent système de fichiers, sans qu'ils aient besoin de connaitre
+leur implémentation spécifique.
+
+Le VFS (Virtual File System) est une couche d'abstraction du kernel qui permet d'utiliser 
+différents filesystems à travers une interface commune.
+Les programmes peuvent ainsi utiliser les mêmes appels système comme open(), read(), 
+write() ou close() indépendamment du filesystem sous-jacent.
+Le VFS détermine quel filesystem est concerné par le chemin demandé et transmet 
+l'opération à l'implémentation correspondante (ext4, XFS, procfs, sysfs, etc.).
+Grâce au VFS et au système de montage, Linux peut également présenter plusieurs 
+filesystems différents à travers une seule arborescence commençant par /.
