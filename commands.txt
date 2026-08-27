@@ -1,0 +1,50 @@
+COMMANDES:
+
+_PS
+process status : permet d'afficher des informations sur les processus en cours d'exécution.
+options:
+-p permet de choisir un processus précis
+$$ est un paramètre spécial du shell, qui permet d'afficher le PID du shell. Si on fait "echo $$"
+on verra s'afficher le PID du shell. Mais avec $$ qui le substitue, on a plus le besoin de faire ça.
+Vu que le shell transforme $$ en sa valeur grâce à l'expansion.
+-o permet d'afficher ce que l'on veut 
+ici on aura -o comm= parce qu'on veut pas forcément afficher le PID = identifiant unique du processus ;
+TTY = terminal auquel il est associé ; ou TIME = temps CPU consommé. On veut juste la commande.
+le = après le comm permet d'exclure l'en-tête.
+exemples:
+ps -p $$ -o comm=
+ps -p $$ -o pid, user
+
+_PSTREE 
+Cette commande permet d'afficher l'arbre de parenté des processus.
+-p permet d'afficher les PIDs de ces processus
+-s permet d'afficher les parents du processus sélectionné.
+exemples : 
+pstree -p
+pstree -sp $$
+
+_LS
+permet de lister ce qui se trouve où l'on est.
+exemples:
+ls -i permet d'afficher les numéros d'inodes.
+
+_CHMOD
+permet de changer les permissions d'accès d'un fichier.
+En paramètres, on va utiliser la notation octale suivit du fichier dont on veut modifier l'accès.
+La notation octale se compose de 3 chiffres. Le premier correspond aux permissions du user,
+le deuxième aux permissions du groupe et le troisième aux permissions des autres. Comment on obtient
+ces chiffres ?
+Chaque permissions possède une valeur:
+r = read    = 4
+w = write   = 2
+x = execute = 1
+-           = 0
+
+Pour chaque catégorie de permission on va juste additionner les permissions que l'on veut accorder.
+rwx 4 + 2 + 1 = 7
+r-x 4 + 0 + 1 = 5
+rw- 4 + 2 + 0 = 6
+
+_LSBLK (list block devices)
+permet de lister les disques et les partitions ainsi que leurs informations et caractéristiques.
+-f affiche les filesystems

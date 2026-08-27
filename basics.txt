@@ -1,0 +1,381 @@
+## WHAT IS AN OS ?
+
+Un "Operating system" ou "Système d'exploitation" est le principal logiciel
+d'une machine. Il fait le lien entre le matèriel, les applications et l'utilisateur. 
+L'OS contient tout. C'est une collection de plusieurs composants qui permettent
+aux programmes d'utiliser le matèriel. Il donne un envionnement dans lequel l'utilisateur
+peut exécuter des programmes efficacement et simplement.
+Sa fonction principale est de gérer le processeur et de répatir les tâches.
+Il donne aussi l'espace nécessaires en RAM aux programmes ouverts.
+Il fait communiquer l'écran, le clavier ou la souris avec les logiciels.
+Il affiche les fenêtres; les icônes ou les menus pour l'utilisateur.
+
+L'OS contient donc :
+Le kernel
+Les pilotes (Device Drivers)
+Le système de fichiers (filesystem)
+Les bibliothèques
+Le shell
+Les utilitaires système (Core Utilities)
+Le système d'initialisation (Init)
+Les services (Daemons)
+Les gestionnaires de paquets
+Les programmes utilisateurs
+Les interfaces graphiques
+Le réseau
+Les utilisateurs et groupes
+Les processus
+La mémoire
+La sécurité
+Les journaux
+Les API système
+Les permissions
+
+
+## WHAT IS LINUX ?
+
+Linux est un kernel. Le kernel est LE programme intermédiaire entre un
+programme que l'on veut exécuter et le matèriel d'une machine. C'est le coeur
+de l'OS. Le kernel parle au processeur, il parle à la RAM, il parle au disque dur,
+il parle à la carte réseau, et il parle aux périphériques. Il est le pont
+direct entre l'hardware et le software. Pour que le software (les programmes)
+fonctionnent, il a besoin du hardware. Le kernel fournit les besoins en hardware
+au software.
+
+Vu comme Linux est construit (hardware, drivers, kernel, applications) et la séparation
+de ces derniers. Il peut fonctionner sur des milliers de matériels différents. Car le kernel
+rest essentiellement le même mais il charge les drivers adaptés à chaque réseau, SSD,
+GPU, contrôleur USB, etc... D'où sa portabilité.
+
+En réalité, le kernel n'est pas un GROS programme qui connait tout. Il est organisé en
+sous-systèmes.
+Exemple:
+Memory Manager
+Process Scheduler
+Virtual File System
+Network Stack
+USB Subsystem
+PCI Subsystem
+Input Subsystem
+Sound Subsystem
+Graphics Subsystem
+Chaque sous-système travaillent avec les drivers correspondants.
+Le kernel est organisé en différents sous-systèmes (USB, PCI, réseau, input, etc.). 
+Les drivers s’enregistrent auprès de ces sous-systèmes et le kernel peut ainsi associer 
+chaque périphérique détecté au driver capable de le gérer.
+
+## WHAT IS THE DIFF BETWEEN AN OS AND A KERNEL ?
+
+L'OS et le kernel fonctionne étroitement ensemble. Le kernel fait partie de l'OS.
+
+## Les pilotes
+
+Le kernel ne sait pas communiquer nativement avec chaque périphérique matèriel.
+Il utilise donc des drivers spécialisés, qui implémentent les protocoles propres 
+à chaque type de matèriel.
+
+Les drivers servent d'intermédiaires entre le kernel et les périphériques matériels.
+Sous Linux, ils font généralement partie du kernel.
+
+Un driver communique directement avec le matériel et traduit les échanges entre 
+celui-ci et le reste du kernel. Le kernel peut ensuite fournir ces informations aux 
+programmes de l'espace utilisateur, qui les utilisent ou les affichent si nécessaire.
+
+Chaque type de matériel possède son propre driver. Par exemple :
+
+pilote NVIDIA (GPU)
+pilote Intel (GPU, chipset, etc.)
+pilote Wi-Fi
+pilote Bluetooth
+pilote USB
+pilote SATA
+pilote NVMe
+pilote d'imprimante
+
+Les drivers ou pilotes sont une partie intégrante du kernel.
+Exemple:
+Quand on appuie sur une touche du clavier, le clavier est le matèriel, il détecte l'appuie.
+Le pilote clavier reçoit un signal éléctrique. Il sait que ce signal correspond au scancode
+de la touche sur laquelle on a appuyé.
+Le pilote transmet cette information au RESTE du kernel. Le kernel met alors à jour
+le sous-système d'entrée (input subsystem).
+Enfin le terminal ou le programme reçoit finalement le caractère A.
+
+## HOW THE KERNEL KNOWS WHICH INFO TO GIVE TO WHICH DRIVERS ?
+
+Au démarrage du PC, Linux commence par détecter le matèriel. Il ne sait pas les utiliser,
+mais il sait qu'ils existent.
+Cependant chaque périphérique possède un identifiant (ex : 10de). Le kernel peut les lire.
+Les drivers eux annoncent quel type de périphérique il peut gérer en spécifiant l'identifiant ou
+le type de périphérique.
+Le kernel gardent toutes ces informations.
+Quand il détecte un périphérique, il cherche quel pilote peut le gérer et il associe 
+les deux ensemble. Du coup à partir de cet instant, chaque requêtes destinées au ce
+périphérique seront envoyées au driver associé.
+
+## WHAT ARE DISTRIBUTION (UBUNTU, DEBIAN, FEDORA, ARCH etc...) ??
+
+Tout seul, le kernel, ici linux, n'est pas vraimenet pratique pour l'utilisateur. Il est le 
+noyau de quelque chose qui englobe plus de chose qui est la distribution.
+La distribution est un système construit autour de Linux.
+Elles contiennent donc 
+Kernel linux
++
+outils système
++
+bibliothèques
++
+gestionnaire de paquets
++
+services
++
+configuration
++
+shell
++
+éventuellement interface graphique
+=
+Distribution Linux
+Elles fournissent notamment Linux avec son propre choix de logicels, sa configuration et son
+système de paquets.
+
+EXEMPLE:
+
+Ubuntu
+├── Linux
+├── systemd
+├── apt
+├── bibliothèques
+├── utilitaires GNU
+├── Bash
+└── logiciels/configuration Ubuntu
+
+Arch Linux
+├── Linux
+├── systemd
+├── pacman
+├── bibliothèques
+├── utilitaires GNU
+├── Bash
+└── logiciels/configuration Arch
+
+
+## WHAT IS A SHELL ??
+
+Le shell est un programme qui interprète les commandes dans le terminal. C'est un interprèteur de commandes.
+Quand on écrit echo "Salut" > fichier.txt. c'est un shell qui lit et interprète ce qui vient
+d'être demandé.
+
+Exemple de shell:
+.Bash
+.Zsh
+.Fish
+.Dash
+.Sh
+
+Il lit la commande, cherche l'exécutable, lance le programme, affiche le résultat.
+
+Le shell appartient à l'espace utilisateur. On peut parfaitement changer de shell sans
+changer de distribution. Que ça soit Bash, Zsh, ou Fish ils fonctionneront sur Ubuntu.
+Tu peux donc avoir plusieurs shell simultanément.
+
+## WHAT IS A TERMINAL ?
+
+Le terminal est un programme/interface dans lequel le shell s'exécute.
+GNOME Terminal, Konsole, Kitty, Alacritty, etc. sont des émulateurs de terminal.
+
+┌───────────────────────────────┐
+│ DISTRIBUTION : Ubuntu         │
+│                               │
+│ Applications                  │
+│ Shell : Bash / Zsh            │
+│ Utilitaires                   │
+│ Bibliothèques                 │
+│ Services                      │
+│ Gestionnaire de paquets       │
+│                               │
+│ ┌───────────────────────────┐ │
+│ │       KERNEL LINUX        │ │
+│ └───────────────────────────┘ │
+└───────────────────────────────┘
+              │
+              ▼
+           Hardware
+
+
+## WHAT IS FILESYSTEM ??
+
+Un disque est un espace physique qui permet de stocker des données donc dans un SSD de 1to, il n'y
+a que de 1 et des 0.
+Il faut un système permettant de dire à quoi ces données correspondent. 
+Par exemple, une photo, un fichier de 3 Mo, un fichier appartenant au user vihane, où se trouvent des
+données précises, et renvoyés tout ça.
+C'est principalement le rôle du système de fichiers.
+Un filesystem est donc une structure et un ensemble de règles permettant d'organiser, nommer, 
+retrouver et gérer des données sur un support de stockage.
+
+Il organsise toutes les données.
+Il définit:
+les dossiers
+les fichiers
+les permissions
+les liens
+les points de montage
+
+Il existe différentes manières d'organiser ces informations.
+Par exemple:
+ext4
+XFS
+Btrfs
+ZFS
+NTFS
+FAT32
+exFAT
+
+Ils ont tous le même objectifs, mais ne fonctionnent pas exactement pareil et n'offrent pas les mêmes fonctionnalités.
+Ce sont des formats différents pour organiser un système de fichier.
+
+Si on a dans le fichier hello.txt écrit "Bonjour vihane",
+Le filesystem va stocker ces deux informations mais pas seulement. Il va aussi stocker les informations sur le fichier.
+Il va donc stocker ces métadonnées. 
+Par exemple:
+Fichier
+│
+├── Métadonnées
+│   ├── propriétaire
+│   ├── groupe
+│   ├── permissions
+│   ├── taille
+│   ├── timestamps
+│   └── emplacement des données
+│
+└── Données
+    └── "Bonjour Vivi"
+
+
+## WHAT ARE "LES INODES" ??
+Les inodes est un concept important pour Linux.
+Les filesystem Unix comme ext4 utilisent des structures appelées: inodes.
+Un inode contient une grande partie des métadonnées concernant un fichier.
+inode #85321
+│
+├── type = regular file
+├── UID = 1000
+├── GID = 1000
+├── permissions = rw-r--r--
+├── taille = 12 bytes
+├── timestamps
+├── nombre de hard links
+└── informations permettant de retrouver les données
+
+le NOM de fichier n'est pas stocké dans son inode. Il est stocké dans le répertoire.
+Le répertoire est une structure qui contient des entrées associantr des noms de fichiers à leurs numéros d'inode.
+Ainsi avec le nom, le système retrouve l'inode correspondant et avec les métadonnées du fichier et les informations.
+permettant de localiser ses données.
+
+
+-FILEMODE
+Les permissions Unix en notation symbolique ou file mode permettent de savoir quelles permissions sont accordés à un
+fichiers ou un directory.
+En partant de la fin, on peut savoir les permssions des autres, les permissions du groupe et les permissions du user
+propriétaire et le type de fichier.
+Elle représentent le type et la mode d'accès d'un fichier.
+
+Dans:
+drwxr-xr-x
+^
+
+Le premier sert à savoir à quel type de fichier on a affaire. Ca peut être:
+-  regular file
+d  directory
+l  symbolic link
+c  character device
+b  block device
+p  named pipe (FIFO)
+s  socket
+
+Les 9 caractères suivants traduisent des permssions.
+r = read
+w = write
+x = execute
+- = permssion non accordée
+
+Donc ici :
+rwx = l'user peut read, write et execute
+r-x = le groupe peut read et execute
+r-x = le autres peuvent read et execute
+
+Pour changer les permissions via le terminal on va utiliser la commande chmod et la notation octale.
+
+## ONE BIG ARBORESCENCE
+
+Linux présente tous les fichiers dans une seule grande arborescence qui commence par /.
+/ est le "root directory", c'est la racine du filesystem.
+/root est le "home" directory de l'utilisateur root.
+
+L'arbre ressemble à ça:
+/
+├── etc
+├── home
+│   └── vihane
+├── usr
+├── var
+├── tmp
+├── dev
+├── proc
+└── ...
+
+Mais il peut contenir PLUSIEURS filesystem:
+ainsi ça:
+SSD 1
+└── ext4
+    └── /
+
+SSD 2
+└── ext4
+    └── /home
+
+SSD 3
+└── XFS
+    └── /var
+
+
+ressemblera à ça:
+
+/
+├── home
+├── var
+└── etc
+
+On aura UN SEUL arbre.
+Linux rassemble plusieurs filesystem pour construire cette arborescence.
+
+Imaginons on ajoute un clé USB: 
+USB
+└── FAT32
+    ├── vacances.jpg
+    └── notes.txt
+
+Cette clé doit être intégré dans l'arborescence.
+/
+├── etc
+├── home
+├── usr
+└── mnt
+    └── usb
+
+On va donc monter la clé USB sur "mnt" (mount point, point de montage).
+
+## LES PARTITIONS
+
+Un disque physique peut être découpé en plusieurs partitions.
+Chaque partition a son propre filesystem
+
+SSD 1 TO
+
+Partition 1 : 1 Go -> FAT32
+Partition 2 : 100 Go -> ext4
+Partition 3 : 899 Go -> ext4
+
+
+
