@@ -48,3 +48,28 @@ rw- 4 + 2 + 0 = 6
 _LSBLK (list block devices)
 permet de lister les disques et les partitions ainsi que leurs informations et caractéristiques.
 -f affiche les filesystems
+
+_DF
+permet d'afficher la proportion de l'espace pris ou libre des ou du filesystems.
+
+_FINDMNT 
+permet de trouver les filesystems d'une machine
+La target identifie le point de montage.
+La source identfie l'endroit où est accessible, en tant que block device le filesystem.
+On identifie où est monté le filesystem.
+Le FSTYPE identifie le type de filesystem.
+
+L'option rw (read-write) permet de dire que me filesystem peut être lu et modifié.
+
+_MOUNT/UNMOUNT
+permet d'ouvrir ou de fermer une porte d'accès à une filesystem.
+Autrement dit, mount permet d'attacher un filesystem à un point de l'arborescence 
+Linux afin de rendre son contenu accessible depuis ce point. umount détache ce 
+filesystem de l'arborescence.
+/mnt est seulement un emplacement conventionnel pour certains montages, 
+pas une obligation.
+/media est un filesystem exFAT utilisé pour partager des fichiers médias entre différentes
+machine.
+
+Avec ces commandes, le montage et le démontage sont fait manuellement. Donc normalement,
+après un reboot, ce montage n'est plus censé être là. D'où etc/fstab.

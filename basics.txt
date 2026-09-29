@@ -44,12 +44,11 @@ au software.
 
 Vu comme Linux est construit (hardware, drivers, kernel, applications) et la séparation
 de ces derniers. Il peut fonctionner sur des milliers de matériels différents. Car le kernel
-rest essentiellement le même mais il charge les drivers adaptés à chaque réseau, SSD,
+reste essentiellement le même mais il charge les drivers adaptés à chaque réseau, SSD,
 GPU, contrôleur USB, etc... D'où sa portabilité.
 
 En réalité, le kernel n'est pas un GROS programme qui connait tout. Il est organisé en
-sous-systèmes.
-Exemple:
+sous-systèmes:
 Memory Manager
 Process Scheduler
 Virtual File System
@@ -61,14 +60,14 @@ Sound Subsystem
 Graphics Subsystem
 Chaque sous-système travaillent avec les drivers correspondants.
 Le kernel est organisé en différents sous-systèmes (USB, PCI, réseau, input, etc.). 
-Les drivers s’enregistrent auprès de ces sous-systèmes et le kernel peut ainsi associer 
+Et les drivers s’enregistrent auprès de ces sous-systèmes et le kernel peut ainsi associer 
 chaque périphérique détecté au driver capable de le gérer.
 
-## WHAT IS THE DIFF BETWEEN AN OS AND A KERNEL ?
+## WHAT IS THE DIFFERENCE BETWEEN AN OS AND A KERNEL ?
 
 L'OS et le kernel fonctionne étroitement ensemble. Le kernel fait partie de l'OS.
 
-## Les pilotes
+## Les pilotes (drivers)
 
 Le kernel ne sait pas communiquer nativement avec chaque périphérique matèriel.
 Il utilise donc des drivers spécialisés, qui implémentent les protocoles propres 
@@ -93,6 +92,7 @@ pilote NVMe
 pilote d'imprimante
 
 Les drivers ou pilotes sont une partie intégrante du kernel.
+
 Exemple:
 Quand on appuie sur une touche du clavier, le clavier est le matèriel, il détecte l'appuie.
 Le pilote clavier reçoit un signal éléctrique. Il sait que ce signal correspond au scancode
@@ -253,7 +253,7 @@ Fichier
     └── "Bonjour Vivi"
 
 
-## WHAT ARE "LES INODES" ??
+## QUELS SONT "LES INODES" ??
 Les inodes est un concept important pour Linux.
 Les filesystem Unix comme ext4 utilisent des structures appelées: inodes.
 Un inode contient une grande partie des métadonnées concernant un fichier.
@@ -456,6 +456,10 @@ Elle fournit aux programmes une interface commune
 pour manipuler différent système de fichiers, sans qu'ils aient besoin de connaitre
 leur implémentation spécifique.
 
+##VFS 
+
+Les différents filesystem fonctionnent tous différemment. Il faut donc un système qui permet
+de pouvoir uniformiser les contacts avec ces derniers. Le kernel fournit une abstraction.
 Le VFS (Virtual File System) est une couche d'abstraction du kernel qui permet d'utiliser 
 différents filesystems à travers une interface commune.
 Les programmes peuvent ainsi utiliser les mêmes appels système comme open(), read(), 
@@ -464,3 +468,39 @@ Le VFS détermine quel filesystem est concerné par le chemin demandé et transm
 l'opération à l'implémentation correspondante (ext4, XFS, procfs, sysfs, etc.).
 Grâce au VFS et au système de montage, Linux peut également présenter plusieurs 
 filesystems différents à travers une seule arborescence commençant par /.
+
+
+## COMMENT LE STOCKAGE FONCTIONNE REELLEMENT DANS LINUX ??
+
+Pour constaté l'état du stockage d'une machine on aura d'abord besoin de ces 4 commandes:
+
+-lsblk : quels block devices/partittions existent? 
+
+lsblk -f : quels filesystems sont dessus et où sont-ils montés ?
+
+findmnt / : quels filesystems sont actuellement montés où ?
+
+df -Tf : quels filesystems montés ont combien d'espace utilisé/libre ?
+
+#QU'EST-CE QU'UNE LVM?
+
+Une logical Volume ressemble à une partition mais pas au sens classique du terme. 
+La différence fondamentale se trouve dans le fait que est que la partition est 
+définie dans la table de partitions du disque, alors qu’un Logical Volume est créé
+par logiciel, à l’intérieur de l’espace géré par LVM. Ce n'est pas un découpage 
+physique/direct du disque. C'est une abstraction. 
+Logical Volume Manager, la LVM ajoute une couche d'abstraction entre les 
+partitions/disques et les filesystems. Dans une partition on va réserver des logical
+volumes pour une certaint utilisation. 
+
+##FILESYSTEM TAB
+
+Le fichier /etc/fstab est un fichier de configuration qui décrit les filesystems que
+le système sait monter, où les monter, avec quel type et avec quelles options.
+
+Chaque ligne UUID= représentent une configuration de montage.
+UUID = Universally Unique Identifier est un nombre de 128 bits qui permet d'identifier
+des informations ou ressources dans un système d'ordinateur.
+
+Une ligne de ftstab contient 6 champs:
+<source>  <mount point>  <filesystem>  <options>  <dump>  <fsck>
